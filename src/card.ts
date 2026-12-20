@@ -7,7 +7,7 @@ import {
 } from './background.ts';
 import { animateBanner, renderBanner } from './banner.ts';
 import { renderCard } from './cardBox.ts';
-import { funFacts, liveFact, type NonEmpty, pick, profile, taglines } from './data.ts';
+import { factsFor, pick, profile, taglines } from './data.ts';
 import {
   isInteractive,
   parseFlags,
@@ -123,8 +123,8 @@ async function main(): Promise<void> {
     console.log(renderCard({ live }));
   }
 
-  // The "live stats" fact only makes sense when the live line is on the card.
-  const facts: NonEmpty<string> = live ? [...funFacts, liveFact] : funFacts;
+  // Only facts that are true for this run (no QR tip when no menu will follow).
+  const facts = factsFor({ live: Boolean(live), interactive });
   console.log(
     centerWrapped(
       `${soft('Tip:')} ${ink.bold('cmd/ctrl + click')} ${soft('the links above.')}`,

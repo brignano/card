@@ -32,12 +32,31 @@ export const taglines: NonEmpty<string> = [
 // Small easter-egg facts, shown below the card.
 export const funFacts: NonEmpty<string> = [
   'This card is open source — `npx brignano --help` shows every trick.',
-  'Scan the contact QR with your phone to save my details instantly.',
 ];
+
+// Only makes sense when the menu follows: no QR code is on screen until it's picked there.
+export const menuFact =
+  'Pick "Show a contact QR code" below to save my details to your phone.';
 
 // Only makes sense when the card actually shows the live GitHub line.
 export const liveFact =
   'The live stats above are pulled fresh from GitHub (with a strict timeout).';
+
+// The facts that are true for this run: the live one only with the live line on the card,
+// the menu one only when the menu will show.
+export function factsFor({
+  live,
+  interactive,
+}: {
+  live: boolean;
+  interactive: boolean;
+}): NonEmpty<string> {
+  return [
+    ...funFacts,
+    ...(live ? [liveFact] : []),
+    ...(interactive ? [menuFact] : []),
+  ] as NonEmpty<string>;
+}
 
 // Picks one item at random. Each call draws its own number, so the tagline and
 // the fun fact vary independently; tests pass `random` to stay deterministic.
