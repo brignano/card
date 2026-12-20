@@ -7,7 +7,7 @@ export const profile = {
   fullName: 'Anthony Brignano',
   handle: '@brignano',
   username: 'brignano',
-  title: 'Senior Staff Software Engineer',
+  title: 'Principal Software Engineer',
   org: 'The Hartford',
   email: 'hi@brignano.io',
   website: 'https://brignano.io',
