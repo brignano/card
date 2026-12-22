@@ -1,23 +1,41 @@
 # Re-records demo.gif on a Linux runner, so nobody needs VHS, ttyd or ffmpeg
 # installed locally (and it works the same from Windows, macOS or Linux).
 #
-# Run it from the Actions tab ("Demo GIF" → "Run workflow") after a visual
-# change lands on main. It builds the current checkout, drives it with
-# vhs/demo.tape, and pushes the new recording back to the branch it ran on.
+# On a pull request it runs by itself: if the change touches the card's code
+# (scripts/demo-sources.mjs decides), it records again and pushes the new GIF to the
+# pull request's branch. CI fails until that has happened (test/demo.test.ts).
+#
+# It can also be run by hand from the Actions tab ("Demo GIF" → "Run workflow"),
+# which always records. Pick a branch, not main: main only takes pull requests.
 
 name: Demo GIF
 
 on:
   workflow_dispatch:
+  pull_request:
 
 permissions:
+  actions: write # start CI on the commit this pushes
   contents: write
+
+concurrency:
+  group: demo-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 
 jobs:
   record:
+    # Forks and Dependabot get a read-only token, so they can't push a recording.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]')
     runs-on: ubuntu-latest
+    env:
+      BRANCH: ${{ github.head_ref || github.ref_name }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
       - name: Use Node.js
         uses: actions/setup-node@v6
         with:
@@ -26,20 +44,34 @@ jobs:
         run: |
           npm ci
           npm run build
+      - name: Is the recording out of date?
+        id: demo
+        run: |
+          state=$(node scripts/demo-sources.mjs)
+          echo "demo.gif is $state"
+          echo "state=$state" >> "$GITHUB_OUTPUT"
       # Installs vhs, ttyd and ffmpeg, then renders the tape. Inside the repo,
       # `npx brignano` resolves to the freshly built dist/, not the npm release.
       - name: Record
+        if: github.event_name == 'workflow_dispatch' || steps.demo.outputs.state != 'current'
         uses: charmbracelet/vhs-action@v2
         with:
           path: vhs/demo.tape
       - name: Commit the new recording
+        if: github.event_name == 'workflow_dispatch' || steps.demo.outputs.state != 'current'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          node scripts/demo-sources.mjs --write
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add demo.gif
+          git add demo.gif vhs/demo.sha256
           if git diff --cached --quiet; then
             echo "demo.gif is unchanged"
             exit 0
           fi
           git commit -m "Regenerate demo.gif"
-          git push
+          git push origin "HEAD:$BRANCH"
+          # GitHub holds the pull request's own runs on a push made with this token
+          # until someone approves them, so start CI on the new commit directly.
+          gh workflow run ci.yml --ref "$BRANCH"

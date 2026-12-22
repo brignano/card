@@ -14,6 +14,15 @@ Node runs the TypeScript directly (`npm run dev`, `npm test`), so relative
 imports end in `.ts`, and `tsc` rejects syntax Node can't strip (enums,
 namespaces, parameter properties). The minimum Node is 22.18 (ADR 0004).
 
+## The demo GIF
+
+`demo.gif` is on the npm page and the GitHub readme. When a PR changes
+anything in `src/` or the tape, `test/demo.test.ts` fails until the Demo GIF workflow has recorded it
+again and pushed `demo.gif` and `vhs/demo.sha256` to the branch, which it does by
+itself within a few minutes. Pull before pushing more commits. Never edit
+`vhs/demo.sha256` or run `demo-sources.mjs --write` by hand to get green: that hides a
+stale GIF.
+
 ## Where things live
 
 - `proposals/`: designs and specs, one file each, indexed in
