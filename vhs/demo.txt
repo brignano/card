@@ -1,0 +1,132 @@
+What demo.gif was recorded from. Written by the Demo GIF workflow; do not edit.
+
+## Banner
+
+██████╗ ██████╗ ██╗ ██████╗ ███╗   ██╗ █████╗ ███╗   ██╗ ██████╗ 
+██╔══██╗██╔══██╗██║██╔════╝ ████╗  ██║██╔══██╗████╗  ██║██╔═══██╗
+██████╔╝██████╔╝██║██║  ███╗██╔██╗ ██║███████║██╔██╗ ██║██║   ██║
+██╔══██╗██╔══██╗██║██║   ██║██║╚██╗██║██╔══██║██║╚██╗██║██║   ██║
+██████╔╝██║  ██║██║╚██████╔╝██║ ╚████║██║  ██║██║ ╚████║╚██████╔╝
+╚═════╝ ╚═╝  ╚═╝╚═╝ ╚═════╝ ╚═╝  ╚═══╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝
+
+## Taglines
+
+My inbox is always open. Ask a question or just say hi — I read everything.
+Building reliable systems, mentoring engineers, and shipping things that last.
+If it's worth automating, it's worth a clean abstraction. Let's build.
+Self-hoster, spec-driven, and unreasonably fond of a tidy terminal.
+Good engineering is mostly good taste applied consistently. Say hello.
+
+## Card
+
+
+                         ╭────────────────── @brignano ───────────────────╮
+                         │                                                │
+                         │   Anthony Brignano                             │
+                         │   Principal Software Engineer · The Hartford   │
+                         │                                                │
+                         │     GitHub  https://github.com/brignano        │
+                         │   LinkedIn  https://linkedin.com/in/brignano   │
+                         │    Website  https://brignano.io                │
+                         │      Email  hi@brignano.io                     │
+                         │                                                │
+                         │       Card  $ npx brignano                     │
+                         │                                                │
+                         ╰────────────────────────────────────────────────╯
+
+## Facts
+
+This card is open source — `npx brignano --help` shows every trick.
+The live stats above are pulled fresh from GitHub (with a strict timeout).
+Pick "Show a contact QR code" below to save my details to your phone.
+
+## Menu
+
+Copy my email to your clipboard: hi@brignano.io
+Send me an email: Opens a new message to hi@brignano.io
+Open my GitHub: https://github.com/brignano
+Open my LinkedIn: https://linkedin.com/in/brignano
+View my resume: https://brignano.io/resume
+Save my contact card: Writes a .vcf and opens it in your contacts app
+Show a contact QR code: Scan it with your phone to save my details
+Quit: Thanks for stopping by
+
+## Contact QR code
+
+BEGIN:VCARD
+VERSION:3.0
+N:Brignano;Anthony;;;
+FN:Anthony Brignano
+ORG:The Hartford
+TITLE:Principal Software Engineer
+EMAIL;TYPE=INTERNET,PREF:hi@brignano.io
+URL:https://brignano.io
+X-SOCIALPROFILE;TYPE=github:https://github.com/brignano
+X-SOCIALPROFILE;TYPE=linkedin:https://linkedin.com/in/brignano
+NOTE:npx brignano
+END:VCARD
+
+## Colours
+
+{
+  "ink": "#f2f2f4",
+  "inkSoft": "#a8a8b0",
+  "slate": "#8b8b93",
+  "lineStrong": "#3a3a41",
+  "link": "#6ba5f3",
+  "linkHover": "#98c4ff",
+  "success": "#8fd4ae",
+  "attention": "#e0a44f",
+  "danger": "#ec9880",
+  "mark": [
+    "#b4741f",
+    "#e0a44f"
+  ]
+}
+
+## Tape
+
+Output demo.gif
+Require node
+Set Shell "bash"
+Set FontSize 14
+Set Width 1000
+Set Height 1000
+Set Padding 20
+Set Theme "GitHub Dark"
+Set TypingSpeed 55ms
+Set WaitTimeout 30s
+Env COLORTERM "truecolor"
+Hide
+Type "unset CI"
+Enter
+Type "npx brignano --no-prompt >/dev/null 2>&1"
+Enter
+Sleep 3s
+Type "clear"
+Enter
+Show
+Type "npx brignano"
+Sleep 400ms
+Enter
+Wait+Screen /What would you like to do/
+Sleep 1s
+Down
+Sleep 600ms
+Down
+Sleep 600ms
+Down
+Sleep 600ms
+Down
+Sleep 600ms
+Down
+Sleep 600ms
+Down
+Sleep 800ms
+Enter
+Sleep 3s
+Sleep 1s
+Up
+Sleep 800ms
+Enter
+Sleep 2s
