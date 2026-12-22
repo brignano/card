@@ -104,10 +104,10 @@ node dist/card.js
 > published package instead, run `npx brignano` from any other directory.
 
 The recording in `demo.gif` is produced by `vhs/demo.tape`, and keeps itself
-current: when a pull request changes what the card shows, the **Demo GIF**
+current: when a pull request changes anything in `src/`, the **Demo GIF**
 workflow records it again on a Linux runner and pushes the new file to the
 branch, so VHS doesn't need to be installed locally. A test fails while the GIF
-is behind the card.
+is behind the code.
 
 Source lives in `src/` (split into small modules — `card.ts` is the entry/`bin`
 target). `npm run build` type-checks with `tsc`, then bundles with

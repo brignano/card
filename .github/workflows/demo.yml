@@ -1,8 +1,8 @@
 # Re-records demo.gif on a Linux runner, so nobody needs VHS, ttyd or ffmpeg
 # installed locally (and it works the same from Windows, macOS or Linux).
 #
-# On a pull request it runs by itself: if the change alters what the card shows
-# (scripts/demo-text.mjs decides), it records again and pushes the new GIF to the
+# On a pull request it runs by itself: if the change touches the card's code
+# (scripts/demo-sources.mjs decides), it records again and pushes the new GIF to the
 # pull request's branch. CI fails until that has happened (test/demo.test.ts).
 #
 # It can also be run by hand from the Actions tab ("Demo GIF" → "Run workflow"),
@@ -47,7 +47,7 @@ jobs:
       - name: Is the recording out of date?
         id: demo
         run: |
-          state=$(node scripts/demo-text.mjs)
+          state=$(node scripts/demo-sources.mjs)
           echo "demo.gif is $state"
           echo "state=$state" >> "$GITHUB_OUTPUT"
       # Installs vhs, ttyd and ffmpeg, then renders the tape. Inside the repo,
@@ -62,10 +62,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          node scripts/demo-text.mjs --write
+          node scripts/demo-sources.mjs --write
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add demo.gif vhs/demo.txt
+          git add demo.gif vhs/demo.sha256
           if git diff --cached --quiet; then
             echo "demo.gif is unchanged"
             exit 0
