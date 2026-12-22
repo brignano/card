@@ -72,5 +72,6 @@ jobs:
           fi
           git commit -m "Regenerate demo.gif"
           git push origin "HEAD:$BRANCH"
-          # A push made with this token starts no workflows, so start CI on it.
+          # GitHub holds the pull request's own runs on a push made with this token
+          # until someone approves them, so start CI on the new commit directly.
           gh workflow run ci.yml --ref "$BRANCH"
