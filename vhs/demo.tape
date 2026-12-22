@@ -1,6 +1,6 @@
 # Demo recording for `npx brignano`.
-# Regenerate from the Actions tab ("Demo GIF" → "Run workflow"), or locally with
-# `vhs vhs/demo.tape` if you have VHS installed.
+# The Demo GIF workflow re-records it on any pull request that changes what the
+# card shows; it can also be run by hand from the Actions tab.
 # Renders the animated banner, the live card, menu navigation, a contact QR, and
 # the menu returning for a second action.
 #

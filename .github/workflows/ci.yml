@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # The Demo GIF workflow starts this on the recording it pushes.
+  workflow_dispatch:
 
 jobs:
   build:
